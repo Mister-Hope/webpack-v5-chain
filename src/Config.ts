@@ -96,7 +96,7 @@ export class Config extends ChainedMap<void> {
     // https://webpack.js.org/configuration/optimization/
     this.optimization = new Optimization(this);
     // https://webpack.js.org/configuration/plugins/
-    this.plugins = new TypedChainedMap(this);
+    this.plugins = new Plugins(this);
     // https://webpack.js.org/configuration/dev-server/
     this.devServer = new DevServer(this);
     // https://webpack.js.org/configuration/performance/

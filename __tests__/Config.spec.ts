@@ -4,7 +4,7 @@ import { stringify } from "javascript-stringify";
 import { describe, expect, it } from "vitest";
 import { EnvironmentPlugin, validate } from "webpack";
 
-import { Config } from "../src/Config.js";
+import { Config, Plugins } from "../src/Config.js";
 
 const require = createRequire(import.meta.url);
 
@@ -145,6 +145,12 @@ describe("config", () => {
     config.merge({ entry: { app: { import: "./alpha.js" } } });
 
     expect(config.toConfig().entry).toStrictEqual({ app: { import: "./alpha.js" } });
+  });
+
+  it("plugins is created by its own class", () => {
+    const config = new Config();
+
+    expect(config.plugins).toBeInstanceOf(Plugins);
   });
 
   it("plugin empty", () => {
