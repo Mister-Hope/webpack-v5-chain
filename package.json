@@ -54,7 +54,7 @@
     "conventional-changelog-conventionalcommits": "10.4.1",
     "conventional-recommended-bump": "12.1.1",
     "cross-env": "^10.1.0",
-    "enhanced-resolve": "5.27.0",
+    "enhanced-resolve": "5.27.2",
     "husky": "9.1.7",
     "nano-staged": "1.0.2",
     "oxc-config-hope": "0.3.15",
