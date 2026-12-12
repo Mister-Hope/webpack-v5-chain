@@ -67,7 +67,7 @@
     "unrun": "0.3.1",
     "vitest": "5.1.2",
     "webpack": "5.113.0",
-    "webpack-dev-server": "6.1.0"
+    "webpack-dev-server": "6.2.1"
   },
   "peerDependencies": {
     "webpack": "^5.111.0",
