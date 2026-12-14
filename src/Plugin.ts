@@ -12,7 +12,7 @@ type ResolvePlugin = Exclude<NonNullable<ResolveOptions["plugins"]>[number], "..
  * Such an object is not extensible and can never be used as a plugin itself, so it has to be
  * unwrapped first.
  *
- * @param value Value to check
+ * @param value - Value to check
  * @returns Whether the value is an ES module namespace object
  */
 const isModuleNamespace = (value: object): boolean =>

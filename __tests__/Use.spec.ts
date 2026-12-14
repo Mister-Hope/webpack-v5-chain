@@ -17,6 +17,7 @@ describe("use", () => {
 
     use.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((use as any)[method]("alpha")).toBe(use);
     });
 
@@ -77,6 +78,7 @@ describe("use", () => {
     const use = new Use();
 
     use.before("alpha");
+
     expect(() => use.before("beta")).toThrow(
       'Unable to set .before("beta") twice for the same entry',
     );
@@ -84,6 +86,7 @@ describe("use", () => {
     const second = new Use();
 
     second.after("alpha");
+
     expect(() => second.after("beta")).toThrow(
       'Unable to set .after("beta") twice for the same entry',
     );
@@ -92,6 +95,7 @@ describe("use", () => {
   it("merge without omit", () => {
     const use = new Use();
     use.merge({ loader: "babel-loader" });
+
     expect(use.get("loader")).toBe("babel-loader");
   });
 
@@ -130,38 +134,45 @@ describe("use", () => {
     use.merge({
       options: { b: 2 },
     });
+
     expect(use.get("options")).toStrictEqual({ a: 1, b: 2 });
   });
 
   it("before and after ordering", () => {
     const use = new Use();
     use.before("other");
+
     expect(use.__before).toBe("other");
 
     const use2 = new Use();
     use2.after("other");
+
     expect(use2.__after).toBe("other");
   });
 
   it("before throws when __after is already set", () => {
     const use = new Use();
     use.after("beta");
+
     expect(() => use.before("alpha")).toThrow("Unable to set .before");
   });
 
   it("after throws when __before is already set", () => {
     const use = new Use();
     use.before("alpha");
+
     expect(() => use.after("beta")).toThrow("Unable to set .after");
   });
 
   it("merge with before and after", () => {
     const use = new Use();
     use.merge({ before: "other-loader" });
+
     expect(use.__before).toBe("other-loader");
 
     const use2 = new Use();
     use2.merge({ after: "yet-another" });
+
     expect(use2.__after).toBe("yet-another");
   });
 });

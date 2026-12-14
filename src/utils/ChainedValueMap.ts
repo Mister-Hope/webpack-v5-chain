@@ -167,6 +167,7 @@ export class ChainedValueMap<Parent> extends Callable {
 }
 
 // Interface merging adds the call signature so ChainedValueMap instances are callable
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging
 export interface ChainedValueMap<Parent> {
   // oxlint-disable-next-line typescript/prefer-function-type
   (value: unknown): Parent;

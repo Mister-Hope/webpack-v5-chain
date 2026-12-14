@@ -16,6 +16,7 @@ describe("rule", () => {
 
     rule.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((rule as any)[method]("alpha")).toBe(rule);
     });
 
@@ -521,6 +522,7 @@ describe("rule", () => {
     });
 
     const config = rule.toConfig() as any;
+
     // Webpack string conditions mean "starts with", so they are kept verbatim.
     expect(config.test).toBe(String.raw`\.js$`);
     expect(config.rules[0].test).toBe(String.raw`\.ts$`);
@@ -571,6 +573,7 @@ describe("rule", () => {
   it("merge without omit", () => {
     const rule = new Rule();
     rule.merge({ test: /\.js$/u });
+
     expect(rule.get("test")).toStrictEqual(/\.js$/u);
   });
 
@@ -604,6 +607,7 @@ describe("rule", () => {
     const rule = new Rule();
 
     rule.before("alpha");
+
     expect(() => rule.before("beta")).toThrow(
       'Unable to set .before("beta") twice for the same entry',
     );
@@ -611,6 +615,7 @@ describe("rule", () => {
     const second = new Rule();
 
     second.after("alpha");
+
     expect(() => second.after("beta")).toThrow(
       'Unable to set .after("beta") twice for the same entry',
     );
@@ -619,22 +624,26 @@ describe("rule", () => {
   it("before throws when __after is already set", () => {
     const rule = new Rule();
     rule.after("beta");
+
     expect(() => rule.before("alpha")).toThrow("Unable to set .before");
   });
 
   it("after throws when __before is already set", () => {
     const rule = new Rule();
     rule.before("alpha");
+
     expect(() => rule.after("beta")).toThrow("Unable to set .after");
   });
 
   it("merge with before and after in object", () => {
     const rule = new Rule();
     rule.merge({ before: "other-rule" });
+
     expect(rule.__before).toBe("other-rule");
 
     const rule2 = new Rule();
     rule2.merge({ after: "some-rule" });
+
     expect(rule2.__after).toBe("some-rule");
   });
 });

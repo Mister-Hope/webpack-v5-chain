@@ -35,6 +35,7 @@ describe("config", () => {
 
     config.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((config as any)[method]("alpha")).toBe(config);
     });
 
@@ -728,6 +729,7 @@ describe("config", () => {
     config.plugin("anonymous").use(plugin, ["arg1"]);
 
     const output = config.toString();
+
     expect(output).toContain("/* config.plugin('anonymous') */");
     expect(output).toContain("args: [");
     expect(output).toContain("'arg1'");
@@ -736,6 +738,7 @@ describe("config", () => {
   it("toString with custom __expression on object", () => {
     const config = new Config();
     config.set("expr", { __expression: "MY_EXPRESSION" });
+
     expect(config.toString()).toContain("MY_EXPRESSION");
   });
 
@@ -745,6 +748,7 @@ describe("config", () => {
         rules: [Object.defineProperty({ test: /\.js$/u }, "__ruleNames", { value: ["alpha"] })],
       },
     });
+
     expect(config).toContain(".rule('alpha')");
   });
 
@@ -757,6 +761,7 @@ describe("config", () => {
         }),
       ],
     });
+
     expect(config).toContain("/* config.plugin('foo') */");
     expect(config).toContain("{}");
   });
@@ -780,6 +785,7 @@ describe("config", () => {
   it("merge without omit arg", () => {
     const config = new Config();
     config.merge({ mode: "production" });
+
     expect(config.get("mode")).toBe("production");
   });
 
@@ -847,6 +853,7 @@ describe("config", () => {
     const config = new Config();
     config.mode("development");
     config.merge();
+
     expect(config.get("mode")).toBe("development");
   });
 });

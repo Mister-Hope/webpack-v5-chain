@@ -6,8 +6,8 @@ export interface OrderableEntry {
 /**
  * Set a `before` ordering constraint.
  *
- * @param entry Entry to update
- * @param name Name of the entry this one must precede
+ * @param entry - Entry to update
+ * @param name - Name of the entry this one must precede
  */
 export const setBefore = (entry: OrderableEntry, name: string): void => {
   if (entry.__before != null)
@@ -25,8 +25,8 @@ export const setBefore = (entry: OrderableEntry, name: string): void => {
 /**
  * Set an `after` ordering constraint.
  *
- * @param entry Entry to update
- * @param name Name of the entry this one must follow
+ * @param entry - Entry to update
+ * @param name - Name of the entry this one must follow
  */
 export const setAfter = (entry: OrderableEntry, name: string): void => {
   if (entry.__after != null)
@@ -49,8 +49,8 @@ export interface OrderableTarget extends OrderableEntry {
 /**
  * Apply `before`/`after` fields from a merged object.
  *
- * @param target Entry to update
- * @param obj Object which may contain before/after fields
+ * @param target - Entry to update
+ * @param obj - Object which may contain before/after fields
  */
 export const mergeOrdering = (target: OrderableTarget, obj: Record<string, unknown>): void => {
   if ("before" in obj) target.before(obj.before as string);

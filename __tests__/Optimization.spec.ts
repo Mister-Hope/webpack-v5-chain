@@ -28,6 +28,7 @@ describe("optimization", () => {
 
     optimization.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((optimization as any)[method]("alpha")).toBe(optimization);
     });
 

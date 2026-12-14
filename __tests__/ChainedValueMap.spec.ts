@@ -146,6 +146,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
     const right = (instance: ChainedValueMap<unknown>) => {
       expect(instance).toBe(map);
+
       instance.set("alpha", "a");
     };
     const left = (instance: ChainedValueMap<unknown>) => {
@@ -164,6 +165,7 @@ describe("chained value map", () => {
     };
     const left = (instance: ChainedValueMap<unknown>) => {
       expect(instance).toBe(map);
+
       instance.set("beta", "b");
     };
 
@@ -177,6 +179,7 @@ describe("chained value map", () => {
 
     map.set("alpha", undefined);
     map.set("beta", "b");
+
     expect("alpha" in (map.entries() as Record<string, unknown>)).toBe(true);
     expect("alpha" in map.omitEmpty(map.entries() as Record<string, unknown>)).toBe(false);
     expect("beta" in map.omitEmpty(map.entries() as Record<string, unknown>)).toBe(true);
@@ -186,6 +189,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map.set("alpha", []);
+
     expect("alpha" in (map.entries() as Record<string, unknown>)).toBe(true);
     expect("alpha" in map.omitEmpty(map.entries() as Record<string, unknown>)).toBe(false);
   });
@@ -194,6 +198,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map.set("alpha", {});
+
     expect("alpha" in (map.entries() as Record<string, unknown>)).toBe(true);
     expect("alpha" in map.omitEmpty(map.entries() as Record<string, unknown>)).toBe(false);
   });
@@ -202,6 +207,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map("aaa");
+
     expect(map.value).toBe("aaa");
   });
 
@@ -209,6 +215,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map("aaa");
+
     expect(map.set("a", "alpha")).toBe(map);
     expect(map.store.get("a")).toBe("alpha");
     expect(map.value).toBeUndefined();
@@ -219,7 +226,9 @@ describe("chained value map", () => {
 
     expect(map.set("a", "alpha")).toBe(map);
     expect(map.store.get("a")).toBe("alpha");
+
     map("aaa");
+
     expect(map.value).toBe("aaa");
     expect(map.store.size).toBe(0);
   });
@@ -228,6 +237,7 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map("aaa");
+
     expect(map.getOrCompute("a", () => "alpha")).toBe("alpha");
     expect(map.get("a")).toBe("alpha");
     expect(map.value).toBeUndefined();
@@ -237,8 +247,11 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map("aaa");
+
     expect(map.value).toBe("aaa");
+
     map.clear();
+
     expect(map.value).toBeUndefined();
   });
 
@@ -257,12 +270,17 @@ describe("chained value map", () => {
     const map = new ChainedValueMap();
 
     map("aaa");
+
     expect(map.entries()).toBe("aaa");
+
     map.set("a", "alpha");
     map.set("b", "beta");
     map.set("c", "gamma");
+
     expect(map.entries()).toStrictEqual({ a: "alpha", b: "beta", c: "gamma" });
+
     map("aaa");
+
     expect(map.entries()).toBe("aaa");
   });
 
@@ -272,11 +290,13 @@ describe("chained value map", () => {
 
     // classCall sets value and useMap = false
     map("custom-value");
+
     expect(map.values()).toBe("custom-value");
     expect(map.entries()).toBe("custom-value");
 
     // set sets useMap = true again
     map.set("b", 2);
+
     expect(map.values()).toStrictEqual([2]);
   });
 

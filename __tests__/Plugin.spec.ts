@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
  * `require()` of an ES module returns the module namespace object, which is what
  * `Plugin.toConfig()` has to unwrap.
  *
- * @param source Source code of the ES module
+ * @param source - Source code of the ES module
  * @returns Absolute path of the written module
  */
 const writeEsmPlugin = (source: string): string => {
@@ -206,12 +206,14 @@ describe("plugin", () => {
 
   it("throws on tap without plugin", () => {
     const plugin = new Plugin(null, "my-plugin");
+
     expect(() => plugin.tap((args) => args)).toThrow("my-plugin");
   });
 
   it("merge without plugin or args", () => {
     const plugin = new Plugin();
     plugin.merge({ another: 1 });
+
     expect(plugin.has("plugin")).toBe(false);
     expect(plugin.get("another")).toBe(1);
   });
@@ -219,6 +221,7 @@ describe("plugin", () => {
   it("merge without omit arg", () => {
     const plugin = new Plugin();
     plugin.merge({ plugin: class {} });
+
     expect(plugin.has("plugin")).toBe(true);
   });
 
@@ -231,6 +234,7 @@ describe("plugin", () => {
       plugin: class AnotherPlugin {},
       args: ["another"],
     });
+
     expect(plugin.get("args")).toStrictEqual(["another"]);
 
     // Test tap with fallback to empty array (if args was somehow missing)
@@ -238,18 +242,22 @@ describe("plugin", () => {
     plugin2.set("plugin", StringifyPlugin);
     plugin2.tap((args) => {
       expect(args).toStrictEqual([]);
+
       return ["new"];
     });
+
     expect(plugin2.get("args")).toStrictEqual(["new"]);
   });
 
   it("before and after ordering", () => {
     const plugin = new Plugin();
     plugin.before("other");
+
     expect(plugin.__before).toBe("other");
 
     const plugin2 = new Plugin();
     plugin2.after("other");
+
     expect(plugin2.__after).toBe("other");
   });
 
@@ -265,6 +273,7 @@ describe("plugin", () => {
     const plugin = new Plugin(null, "alpha");
 
     plugin.before("first");
+
     expect(() => plugin.before("second")).toThrow(
       'Unable to set .before("second") twice for the same entry',
     );
@@ -272,6 +281,7 @@ describe("plugin", () => {
     const second = new Plugin(null, "alpha");
 
     second.after("first");
+
     expect(() => second.after("second")).toThrow(
       'Unable to set .after("second") twice for the same entry',
     );
@@ -280,22 +290,26 @@ describe("plugin", () => {
   it("before throws when __after is already set", () => {
     const plugin = new Plugin();
     plugin.after("beta");
+
     expect(() => plugin.before("alpha")).toThrow("Unable to set .before");
   });
 
   it("after throws when __before is already set", () => {
     const plugin = new Plugin();
     plugin.before("alpha");
+
     expect(() => plugin.after("beta")).toThrow("Unable to set .after");
   });
 
   it("merge with before and after in object", () => {
     const plugin = new Plugin();
     plugin.merge({ before: "other-plugin" });
+
     expect(plugin.__before).toBe("other-plugin");
 
     const plugin2 = new Plugin();
     plugin2.merge({ after: "some-plugin" });
+
     expect(plugin2.__after).toBe("some-plugin");
   });
 

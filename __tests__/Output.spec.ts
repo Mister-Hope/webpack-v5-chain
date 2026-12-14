@@ -16,6 +16,7 @@ describe("output", () => {
 
     output.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((output as any)[method]("alpha")).toBe(output);
     });
 

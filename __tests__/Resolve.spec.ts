@@ -28,6 +28,7 @@ describe("resolve", () => {
 
     resolve.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((resolve as any)[method]("alpha")).toBe(resolve);
     });
 

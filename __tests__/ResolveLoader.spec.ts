@@ -16,6 +16,7 @@ describe("resolveLoader", () => {
 
     resolveLoader.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((resolveLoader as any)[method]("alpha")).toBe(resolveLoader);
     });
 

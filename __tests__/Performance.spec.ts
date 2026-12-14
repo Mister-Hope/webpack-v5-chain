@@ -45,6 +45,7 @@ describe("performance", () => {
 
     performance.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((performance as any)[method]("alpha")).toBe(performance);
     });
 

@@ -81,6 +81,7 @@ export class Performance extends ChainedValueMap<Config> {
   declare unusedModules: (value: WebpackPerformance["unusedModules"]) => this;
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging
 export interface Performance {
   // oxlint-disable-next-line typescript/prefer-function-type
   (value: boolean): Config;

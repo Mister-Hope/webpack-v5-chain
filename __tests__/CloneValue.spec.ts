@@ -117,6 +117,7 @@ describe("toConfig value isolation", () => {
     firstLibrary.name = "MUTATED";
 
     const secondLibrary = config.toConfig().output?.library as unknown as { name: string };
+
     expect(secondLibrary.name).toBe("alpha");
   });
 
