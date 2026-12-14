@@ -32,3 +32,6 @@ trustPolicyIgnoreAfter: 720
 
 trustPolicyExcludePrune: true
 minimumReleaseAgeExcludePrune: true
+permissions:
+  tsdown:
+    skills: true

@@ -146,6 +146,7 @@ describe("chained map", () => {
     const map = new ChainedMap();
     const right = (instance: ChainedMap) => {
       expect(instance).toBe(map);
+
       instance.set("alpha", "a");
     };
     const left = (instance: ChainedMap) => {
@@ -164,6 +165,7 @@ describe("chained map", () => {
     };
     const left = (instance: ChainedMap) => {
       expect(instance).toBe(map);
+
       instance.set("beta", "b");
     };
 
@@ -187,6 +189,7 @@ describe("chained map", () => {
     const map = new ChainedMap();
 
     map.set("alpha", []);
+
     expect("alpha" in map.entries()).toBe(true);
     expect("alpha" in map.omitEmpty(map.entries())).toBe(false);
   });
@@ -195,6 +198,7 @@ describe("chained map", () => {
     const map = new ChainedMap();
 
     map.set("alpha", {});
+
     expect("alpha" in map.entries()).toBe(true);
     expect("alpha" in map.omitEmpty(map.entries())).toBe(false);
   });
@@ -205,6 +209,7 @@ describe("chained map", () => {
     map.merge({
       nested: { b: 2 },
     });
+
     expect(map.get("nested")).toStrictEqual({ a: 1, b: 2 });
   });
 

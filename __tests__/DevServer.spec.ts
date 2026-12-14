@@ -48,6 +48,7 @@ describe("dev server", () => {
 
     devServer.shorthands.forEach((method) => {
       (obj as any)[method] = "alpha";
+
       expect((devServer as any)[method]("alpha")).toStrictEqual(devServer);
     });
 

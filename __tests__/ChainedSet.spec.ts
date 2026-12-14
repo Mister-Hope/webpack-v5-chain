@@ -118,6 +118,7 @@ describe("chained set", () => {
     const set = new ChainedSet();
     const right = (instance: ChainedSet): void => {
       expect(instance).toBe(set);
+
       instance.add("alpha");
     };
     const left = (instance: ChainedSet): void => {
@@ -136,6 +137,7 @@ describe("chained set", () => {
     };
     const left = (instance: ChainedSet): void => {
       expect(instance).toBe(set);
+
       instance.add("beta");
     };
 

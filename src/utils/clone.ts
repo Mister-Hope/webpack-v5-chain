@@ -7,8 +7,8 @@ import { isPlainObject } from "./merge.js";
  * `toConfig()` must not expose the mutable objects stored on a chain instance, otherwise mutating
  * the returned configuration would change later results.
  *
- * @param value Value to clone
- * @param seen Already cloned objects, used to preserve cyclic structures
+ * @param value - Value to clone
+ * @param seen - Already cloned objects, used to preserve cyclic structures
  * @returns Cloned value for plain objects/arrays, the original value otherwise
  */
 export const cloneValue = <Value>(value: Value, seen = new WeakMap<object, unknown>()): Value => {
